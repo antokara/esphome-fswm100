@@ -165,7 +165,7 @@ void FSWM100::log_faults() {
   if (millis() - this->last_fault_log_time_ > LOG_FAULTS_FREQUENCY && this->faults.size() > 0) {
     this->last_fault_log_time_ = millis();
     for (const std::string &fault : this->faults) {
-      ESP_LOGE(TAG, fault.c_str());
+      ESP_LOGE(TAG, "%s", fault.c_str());
     }
   }
 }

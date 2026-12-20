@@ -34,8 +34,7 @@ class FlowIrSensor : public binary_sensor::BinarySensor {
    * setup the flow ir sensor
    */
   void setup(float noise_inverse_curve_k_, float noise_inverse_curve_c_, float min_voltage, float max_voltage,
-             uint32_t debug_publish_interval_ms, ads1115::ADS1115Multiplexer multiplexer, ads1115::ADS1115Gain gain,
-             ads1115::ADS1115Samplerate sample_rate, ads1115::ADS1115Resolution resolution);
+             uint32_t debug_publish_interval_ms, uint16_t config_bits, uint8_t conversion_delay_ms);
 
   /**
    * @brief to be called in the loop() method of the parent component
@@ -103,22 +102,8 @@ class FlowIrSensor : public binary_sensor::BinarySensor {
    */
   FSWM100 *fswm100_{nullptr};
 
-  /**
-   * @brief ADS1115 multiplexer
-   */
-  ads1115::ADS1115Multiplexer multiplexer_;
-  /**
-   * @brief ADS1115 gain
-   */
-  ads1115::ADS1115Gain gain_;
-  /**
-   * @brief ADS1115 sample rate
-   */
-  ads1115::ADS1115Samplerate sample_rate_;
-  /**
-   * @brief ADS1115 resolution
-   */
-  ads1115::ADS1115Resolution resolution_;
+  uint16_t config_bits_{0};
+  uint8_t conversion_delay_ms_{0};
 
   /**
    * @brief raw state (unaffected by filters)

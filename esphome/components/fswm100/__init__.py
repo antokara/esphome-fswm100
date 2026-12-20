@@ -1,32 +1,43 @@
-from esphome import pins
+import math
+from copy import deepcopy
+
+from esphome import automation, pins
 import esphome.codegen as cg
 from esphome.components import ads1115, binary_sensor, number, sensor, switch
-from esphome.components.ads1115.sensor import GAIN, MUX, RESOLUTION, SAMPLERATE
+from esphome.components.ads1xxx import MUX_GAIN_SCHEMA, mux_gain_bits
+from esphome.components.ads1115.sensor import DATA_RATES, RESOLUTION, SAMPLERATE
 import esphome.config_validation as cv
 from esphome.const import (
     CONF_FILTERS,
     CONF_FLOW,
-    CONF_GAIN,
     CONF_ID,
+    CONF_BASELINE,
+    CONF_MAX_VALUE,
+    CONF_MIN_VALUE,
     CONF_MODE,
-    CONF_MULTIPLEXER,
     CONF_NAME,
     CONF_PRESSURE,
     CONF_RESOLUTION,
     CONF_SAMPLE_RATE,
+    CONF_TYPE_ID,
+    CONF_ALPHA,
+    CONF_OPTIMISTIC,
+    CONF_PERIOD,
+    CONF_SEND_EVERY,
+    CONF_SEND_FIRST_AT,
     DEVICE_CLASS_DURATION,
     DEVICE_CLASS_EMPTY,
+    DEVICE_CLASS_MOVING,
     DEVICE_CLASS_PRESSURE,
     DEVICE_CLASS_PROBLEM,
     DEVICE_CLASS_VOLUME_FLOW_RATE,
-    DEVICE_CLASS_MOVING,
     ENTITY_CATEGORY_CONFIG,
     ENTITY_CATEGORY_DIAGNOSTIC,
+    ICON_FAN,
     ICON_GAUGE,
     ICON_PULSE,
     ICON_TIMELAPSE,
     ICON_WATER,
-    ICON_FAN,
     UNIT_EMPTY,
     UNIT_SECOND,
 )
@@ -48,7 +59,7 @@ GALLONS_PER_MINUTE = "gal/min"
 UNIT_PSI = "psi"
 
 # configuration keys
-CONF_FLOW_IR="flow_ir"
+CONF_FLOW_IR = "flow_ir"
 CONF_PULSE = "pulse"
 CONF_GPIO_PIN_KEY = "gpio_pin"
 CONF_MIN_VOLTAGE = "min_voltage"
@@ -63,7 +74,9 @@ CONF_FLOW_CORRELATION_FAULT_COUNTER_THRESHOLD = (
 CONF_FLOW_RATE_TIME_BETWEEN_PULSES_MULTIPLIER = (
     "flow_rate_time_between_pulses_multiplier"
 )
-CONF_FAULT_TIME_SINCE_FLOW_IR_ACTIVITY_MULTIPLIER = "fault_time_since_flow_ir_activity_multiplier"
+CONF_FAULT_TIME_SINCE_FLOW_IR_ACTIVITY_MULTIPLIER = (
+    "fault_time_since_flow_ir_activity_multiplier"
+)
 CONF_FAULT_FLOW_TIMEOUT_MULTIPLIER = "fault_flow_timeout_multiplier"
 CONF_INACTIVITY_FAULT_COUNTER_THRESHOLD = "inactivity_fault_counter_threshold"
 CONF_DEBUG_PUBLISH_INTERVAL_MS = "debug_publish_interval_ms"
@@ -125,6 +138,19 @@ PressureSensorProblemSensor = fswm100_ns.class_(
     "PressureSensorProblemSensor", binary_sensor.BinarySensor
 )
 
+
+def _ads1115_config_bits(config):
+    rate = config[CONF_SAMPLE_RATE].enum_value
+    return mux_gain_bits(config) | rate << 5
+
+
+def _ads1115_conversion_delay_ms(config):
+    resolution = config[CONF_RESOLUTION].enum_value
+    rate = config[CONF_SAMPLE_RATE].enum_value
+    sps = DATA_RATES[resolution][rate]
+    return math.ceil(1000 / sps + 0.5)
+
+
 CONFIG_SCHEMA = cv.Schema(
     {
         cv.GenerateID(): cv.declare_id(FSWM100Component),
@@ -183,8 +209,7 @@ CONFIG_SCHEMA = cv.Schema(
                 cv.Optional(CONF_MAX_VOLTAGE, default=3.0): cv.float_,
                 cv.Optional(CONF_DEBUG_PUBLISH_INTERVAL_MS, default=30000): cv.int_,
                 # ads1115 properties
-                cv.Required(CONF_MULTIPLEXER): cv.enum(MUX, upper=True, space="_"),
-                cv.Optional(CONF_GAIN): cv.enum(GAIN, string=True),
+                **MUX_GAIN_SCHEMA,
                 cv.Optional(CONF_RESOLUTION, default="16_BITS"): cv.enum(
                     RESOLUTION, upper=True, space="_"
                 ),
@@ -257,11 +282,7 @@ CONFIG_SCHEMA = cv.Schema(
                     entity_category=ENTITY_CATEGORY_CONFIG,
                 ),
                 # ADS1115 properties
-                cv.Required(CONF_MULTIPLEXER): cv.enum(MUX, upper=True, space="_"),
-                cv.Optional(CONF_GAIN): cv.enum(GAIN, string=True),
-                cv.Optional(CONF_RESOLUTION, default="16_BITS"): cv.enum(
-                    RESOLUTION, upper=True, space="_"
-                ),
+                **MUX_GAIN_SCHEMA,
                 cv.Optional(CONF_SAMPLE_RATE, default="860"): cv.enum(
                     SAMPLERATE, string=True
                 ),
@@ -400,13 +421,11 @@ async def to_code(config):
                 flow_ir_config[CONF_MIN_VOLTAGE],
                 flow_ir_config[CONF_MAX_VOLTAGE],
                 flow_ir_config[CONF_DEBUG_PUBLISH_INTERVAL_MS],
-                flow_ir_config[CONF_MULTIPLEXER],
-                flow_ir_config[CONF_GAIN],
-                flow_ir_config[CONF_SAMPLE_RATE],
-                flow_ir_config[CONF_RESOLUTION],
+                _ads1115_config_bits(flow_ir_config),
+                _ads1115_conversion_delay_ms(flow_ir_config),
             )
         )
-        
+
     # Flow
     if flow_config := config.get(CONF_FLOW):
         # create an instance of our custom Sensor "FlowSensor" class
@@ -418,26 +437,20 @@ async def to_code(config):
         # to the FSWM100 class instance
         cg.add(fswm100.set_flow_sensor(flowSensor))
         # Generate the C++ lambda that will act as our filter factory
-        filters = await build_filters(flow_config[CONF_FILTERS])
-        # This lambda function is the "factory". When called, it will execute
-        # the code inside and return a new vector of filter objects.
-        # e.g. []() -> std::vector<esphome::sensor::Filter *> { return { new esphome::sensor::SlidingWindowMovingAverageFilter(15, 5, 1), new esphome::sensor::OffsetFilter(10.0) }; }
-        filters_factory = cg.RawExpression(
-            f"[]() -> std::vector<esphome::sensor::Filter *> {{ return {{ {', '.join(str(f) for f in filters)} }}; }}"
+        filters = await build_filters(flow_config.get(CONF_FILTERS, []), flowSensor)
+        setup_args = (
+            flow_config[CONF_MIN_VOLUME],
+            flow_config[CONF_MAX_VOLUME],
+            flow_config[CONF_RATE_TIME],
+            flow_config[CONF_FLOW_RATE_TIME_BETWEEN_PULSES_MULTIPLIER],
+            flow_config[CONF_FAULT_TIME_SINCE_FLOW_IR_ACTIVITY_MULTIPLIER],
+            flow_config[CONF_INACTIVITY_FAULT_COUNTER_THRESHOLD],
         )
-        print(f"  - Flow Sensor Filters Factory: {filters_factory}")
-        # setup the "flowSensor" class instance, passing it the config
-        cg.add(
-            flowSensor.setup(
-                filters_factory,
-                flow_config[CONF_MIN_VOLUME],
-                flow_config[CONF_MAX_VOLUME],
-                flow_config[CONF_RATE_TIME],
-                flow_config[CONF_FLOW_RATE_TIME_BETWEEN_PULSES_MULTIPLIER],
-                flow_config[CONF_FAULT_TIME_SINCE_FLOW_IR_ACTIVITY_MULTIPLIER],
-                flow_config[CONF_INACTIVITY_FAULT_COUNTER_THRESHOLD],
-            )
-        )
+        if filters:
+            cg.add_define("USE_SENSOR_FILTER")
+            cg.add(flowSensor.setup(filters[0], *setup_args))
+        else:
+            cg.add(flowSensor.setup(*setup_args))
         # flow active duration configuration
         if flow_min_duration_config := flow_config.get(CONF_MIN_DURATION):
             flowSensorMinDuration = cg.new_Pvariable(
@@ -479,10 +492,8 @@ async def to_code(config):
                 pressure_config[CONF_FLOW_CORRELATION_WINDOW_MULTIPLIER],
                 pressure_config[CONF_FLOW_CORRELATION_FAULT_COUNTER_THRESHOLD],
                 # ADS1115 properties
-                pressure_config[CONF_MULTIPLEXER],
-                pressure_config[CONF_GAIN],
-                pressure_config[CONF_SAMPLE_RATE],
-                pressure_config[CONF_RESOLUTION],
+                _ads1115_config_bits(pressure_config),
+                _ads1115_conversion_delay_ms(pressure_config),
             )
         )
         # pressure calibration configuration
@@ -528,17 +539,14 @@ async def to_code(config):
         # set the PressureSensor class instance reference
         # to the FSWM100 class instance
         cg.add(fswm100.set_pressure_test_sensor(pressureTestSensor))
-        # Generate the C++ lambda that will act as our filter factory
-        filters = await build_filters(pressure_test_config[CONF_FILTERS])
-        # This lambda function is the "factory". When called, it will execute
-        # the code inside and return a new vector of filter objects.
-        # e.g. []() -> std::vector<esphome::sensor::Filter *> { return { new esphome::sensor::SlidingWindowMovingAverageFilter(15, 5, 1), new esphome::sensor::OffsetFilter(10.0) }; }
-        filters_factory = cg.RawExpression(
-            f"[]() -> std::vector<esphome::sensor::Filter *> {{ return {{ {', '.join(str(f) for f in filters)} }}; }}"
+        filters = await build_filters(
+            pressure_test_config.get(CONF_FILTERS, []), pressureTestSensor
         )
-        print(f"  - PressureTestSensor Filters Factory: {filters_factory}")
-        # setup the "pressureSensor" class instance, passing it the config
-        cg.add(pressureTestSensor.setup(filters_factory))
+        if filters:
+            cg.add_define("USE_SENSOR_FILTER")
+            cg.add(pressureTestSensor.setup(filters[0]))
+        else:
+            cg.add(pressureTestSensor.setup())
     # Diagnostic
     if diag_flow_problem_config := config.get(DIAG_FLOW_PROBLEM):
         # create an instance of our custom BinarySensor "FlowSensorProblemSensor" class
@@ -556,7 +564,9 @@ async def to_code(config):
     if diag_ir_flow_problem_config := config.get(DIAG_FLOW_IR_PROBLEM):
         # create an instance of our custom BinarySensor "FlowIrSensorProblemSensor" class
         # passing the FSWM100 class instance to its constructor
-        flowIrProblemSensor = cg.new_Pvariable(diag_ir_flow_problem_config[CONF_ID], fswm100)
+        flowIrProblemSensor = cg.new_Pvariable(
+            diag_ir_flow_problem_config[CONF_ID], fswm100
+        )
         # register the sensor class instance
         await binary_sensor.register_binary_sensor(
             flowIrProblemSensor, diag_ir_flow_problem_config
@@ -597,91 +607,122 @@ async def to_code(config):
         # setup the "PressureSensorProblemSensor" class instance, passing it the config
         cg.add(pressureProblemSensor.setup())
 
+async def build_filters(config, owner):
+    namespaced_config = []
+    for index, conf in enumerate(config):
+        namespaced_conf = deepcopy(conf)
+        type_id = namespaced_conf[CONF_TYPE_ID].copy()
+        type_id.id = f"{owner}_{type_id.id}_{index}"
+        namespaced_conf[CONF_TYPE_ID] = type_id
+        namespaced_config.append(namespaced_conf)
+    if not namespaced_config:
+        return []
 
-def filter_key_to_class_name(filter_key):
-    """
-    Converts a snake_case filter key into its PascalCase C++ class name.
-
-    For example: 'sliding_window_moving_average' becomes 'SlidingWindowMovingAverageFilter'.
-    """
-    # Split the key by underscores, capitalize each part, and join them.
-    pascal_case_name = "".join(part.capitalize() for part in filter_key.split("_"))
-    return f"esphome::sensor::{pascal_case_name}Filter"
-
-
-async def build_filters(config):
-    """
-    This function attempts to mimic the behavior of the internal esphome.sensor.build_filters.
-
-    It takes a list of filter configurations (like from YAML), validates them
-    against the live ESPHome filter registry, and returns a list of C++
-    codegen objects ready to be used.
-    """
-    # This list will hold the generated C++ filter objects
-    filters_cpp = []
-
-    # Iterate over each filter dictionary in the configuration list
-    for conf in config:
-        # A filter config must be a dictionary with:
-        #   - one key (the filter name) and
-        #   - the "type_id" key
-        if not isinstance(conf, dict) or len(conf) != 2:
-            raise cv.Invalid(
-                f"Filter configuration must be a dictionary with one key. Invalid value: {conf}"
-            )
-
-        # The key is the name of the filter, e.g., "offset"
-        filter_key = next(iter(conf))
-        # Look up the filter's information in the real registry
-        if filter_key not in sensor.FILTER_REGISTRY:
-            raise cv.Invalid(
-                f"Filter with key '{filter_key}' not found in ESPHome's sensor.FILTER_REGISTRY."
-            )
-        filter = sensor.FILTER_REGISTRY[filter_key]
-        schema = filter.schema
+    filter_vars = []
+    for conf in namespaced_config:
+        filter_key = next(key for key in conf if key != CONF_TYPE_ID)
         filter_config = conf[filter_key]
-
-        try:
-            validated_conf = schema(filter_config)
-        except cv.Invalid as e:
-            print(f"  - Validation Error: {e}")
-            raise
-
-        # --- Manually create the C++ 'new' expression ---
-        # Get the arguments for the C++ constructor
-        if isinstance(validated_conf, dict):
-            args = list(validated_conf.values())
-        else:
-            args = [validated_conf]
-
-        # Format arguments for C++ (e.g., add quotes to strings)
-        formatted_args = []
-        for arg in args:
-            # @see components/sensor/__init__.py:delta_filter_to_code
-            if filter_key == "delta" and isinstance(arg, str):
-                # convert the "absolute" or "percentage" string to a percentage boolean
-                # meaning, pass true for "percentage" and false for "absolute"
-                formatted_args.append("true" if arg == "percentage" else "false")
-            elif filter_key in {"throttle_average", "heartbeat"}:
-                # convert string to milliseconds
-                formatted_args.append(
-                    str(cv.time_period_str_unit(arg).total_milliseconds)
+        type_id = conf[CONF_TYPE_ID]
+        if filter_key == "delta":
+            if not isinstance(filter_config, dict):
+                filter_config = {CONF_MIN_VALUE: filter_config}
+            baseline = filter_config.get(CONF_BASELINE)
+            if baseline is not None and not isinstance(baseline, (float, int)):
+                raise cv.Invalid(
+                    "FSWM100 fresh delta filter factories support numeric baselines only"
                 )
-            elif isinstance(arg, str) and not isinstance(
-                arg, (cv.Lambda, cg.RawExpression)
-            ):
-                # For lambdas, we don't add quotes. For other strings, we do.
-                if "return" in arg or arg.strip().startswith("return"):
-                    formatted_args.append(str(arg))
-                else:
-                    formatted_args.append(f'"{arg}"')
+            ref = cg.MockObj("x") if baseline is None else baseline
+            # pylint: disable=protected-access
+            bounds = [sensor._delta_bound(filter_config[CONF_MIN_VALUE])]  # noqa: SLF001
+            if (max_value := filter_config.get(CONF_MAX_VALUE)) is not None:
+                bounds.append(sensor._delta_bound(max_value))  # noqa: SLF001
+            # pylint: enable=protected-access
+            pcts = [pct for _, pct in bounds]
+            while pcts and not pcts[-1]:
+                pcts.pop()
+            passes = (
+                sensor.sensor_ns.delta_passes.template(*pcts)
+                if pcts
+                else sensor.sensor_ns.delta_passes
+            )
+            call = passes(
+                cg.MockObj(sensor.DELTA_VALUE),
+                ref,
+                *(value for value, _ in bounds),
+            )
+            accept = automation.apply_static_function(
+                type_id,
+                cg.bool_,
+                [(cg.float_, "x"), (cg.float_, sensor.DELTA_VALUE)],
+                [f"return {call};"],
+                share=False,
+            )
+            filter_vars.append(cg.new_Pvariable(type_id, accept))
+        elif filter_key == "exponential_moving_average":
+            filter_vars.append(
+                cg.new_Pvariable(
+                    type_id,
+                    filter_config[CONF_ALPHA],
+                    filter_config[CONF_SEND_EVERY],
+                    filter_config[CONF_SEND_FIRST_AT],
+                )
+            )
+        elif filter_key == "heartbeat":
+            if isinstance(filter_config, dict):
+                period = filter_config[CONF_PERIOD]
+                var = cg.new_Pvariable(type_id, period)
+                cg.add(var.set_optimistic(filter_config[CONF_OPTIMISTIC]))
             else:
-                formatted_args.append(str(arg))
+                period = filter_config
+                var = cg.new_Pvariable(type_id, period)
+            filter_vars.append(var)
+        else:
+            raise cv.Invalid(
+                f"FSWM100 fresh filter factory does not support filter '{filter_key}'"
+            )
+    cg.add_global(cg.RawStatement("#include <new>"))
 
-        # Construct the C++ code for creating a new instance
-        cpp_code = (
-            f"new {filter_key_to_class_name(filter_key)}({', '.join(formatted_args)})"
-        )
-        template_ = cg.RawExpression(cpp_code)
-        filters_cpp.append(template_)
-    return filters_cpp
+    freshen_statements = []
+    pointers = []
+    for conf, filter_var in zip(namespaced_config, filter_vars, strict=True):
+        filter_key = next(key for key in conf if key != CONF_TYPE_ID)
+        filter_config = conf[filter_key]
+        pointer = str(filter_var)
+        type_id = conf[CONF_TYPE_ID]
+
+        if filter_key == "delta":
+            freshen_statements.append(
+                f"{pointer}->~DeltaFilter(); "
+                f"new ({pointer}) esphome::sensor::DeltaFilter(esphome__{type_id.id}__fn);"
+            )
+        elif filter_key == "exponential_moving_average":
+            alpha = filter_config[CONF_ALPHA]
+            send_every = filter_config[CONF_SEND_EVERY]
+            send_first_at = filter_config[CONF_SEND_FIRST_AT]
+            freshen_statements.append(
+                f"{pointer}->~ExponentialMovingAverageFilter(); "
+                f"new ({pointer}) esphome::sensor::ExponentialMovingAverageFilter("
+                f"{cg.safe_exp(alpha)}, {send_every}, {send_first_at});"
+            )
+        elif filter_key == "heartbeat":
+            optimistic = False
+            if isinstance(filter_config, dict):
+                period = filter_config[CONF_PERIOD]
+                optimistic = filter_config[CONF_OPTIMISTIC]
+            else:
+                period = filter_config
+            freshen_statements.append(
+                f"{pointer}->~HeartbeatFilter(); "
+                f"new ({pointer}) esphome::sensor::HeartbeatFilter("
+                f"{period.total_milliseconds}); "
+                f"{pointer}->set_optimistic({'true' if optimistic else 'false'});"
+            )
+        pointers.append(pointer)
+
+    factory = cg.RawExpression(
+        "[]() -> std::vector<esphome::sensor::Filter *> { "
+        + " ".join(freshen_statements)
+        + f" return {{{', '.join(pointers)}}}; "
+        + "}"
+    )
+    return [factory]

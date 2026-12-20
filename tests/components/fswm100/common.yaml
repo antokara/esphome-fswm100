@@ -4,7 +4,9 @@ ethernet:
   type: RTL8201
   mdc_pin: GPIO16
   mdio_pin: GPIO17
-  clk_mode: GPIO0_IN
+  clk:
+    pin: GPIO0
+    mode: CLK_EXT_IN
   phy_addr: 0
   phy_registers:
     - address: 0x10
@@ -17,7 +19,7 @@ external_components:
       # url: https://github.com/antokara/esphome-fswm100
       # ref: test-1
       type: local
-      path: ./esphome/components
+      path: ../../../esphome/components
     components: [fswm100]
     refresh: 0.5min
 
@@ -28,20 +30,16 @@ fswm100:
     name: Water Flow
     unit_of_measurement: gal/min
     accuracy_decimals: 2
-    # in volts
-    effective_noise_floor: 0.05
     # the min volume the water meter can measure
     min_volume: 0.1
     # the rate in seconds to measure the flow
     rate_time: 60.0
-    # ADS1115
+  flow_ir:
+    name: Flow IR
     multiplexer: "A0_GND"
     gain: 6.144
     sample_rate: 860
     resolution: 16_BITS
-    filters:
-      # this does not apply to start/stop flow
-      - debounce: 5s
   pulse:
     name: Water Meter Pulse
     rate_volume: 1
@@ -77,11 +75,6 @@ fswm100:
   pressure_test:
     name: Water Pressure Test
     accuracy_decimals: 2
-    filters:
-      - delta: 0.1
-      - exponential_moving_average:
-          alpha: 0.1
-          send_every: 1
   status_led:
     red:
       number: GPIO18

@@ -7,9 +7,15 @@ namespace fswm100 {
 
 PressureTestSensor::PressureTestSensor(FSWM100 *fswm100) { fswm100_ = fswm100; };
 
+#ifdef USE_SENSOR_FILTER
 void PressureTestSensor::setup(const std::function<std::vector<sensor::Filter *>()> &filters_factory) {
-  ESP_LOGCONFIG(TAG, "PressureTestSensor setup start.");
   this->filters_factory_ = filters_factory;
+  this->setup();
+}
+#endif
+
+void PressureTestSensor::setup() {
+  ESP_LOGCONFIG(TAG, "PressureTestSensor setup start.");
   // initial state publish
   this->publish_state(0);
   ESP_LOGCONFIG(TAG, "PressureTestSensor setup complete.");
@@ -19,7 +25,9 @@ void PressureTestSensor::dump_config() { ESP_LOGCONFIG(TAG, "PressureTestSensor:
 
 void PressureTestSensor::publish(float pressure, bool immediate) {
   if (immediate) {
+ #ifdef USE_SENSOR_FILTER
     this->reset_filters();
+#endif
   }
   this->publish_state(pressure);
 }
@@ -41,6 +49,7 @@ void PressureTestSensor::process(float pressure) {
   }
 }
 
+#ifdef USE_SENSOR_FILTER
 void PressureTestSensor::reset_filters() {
   if (this->filters_factory_) {
     ESP_LOGD(TAG, "PressureTestSensor Resetting filters by creating new filter instances...");
@@ -52,6 +61,7 @@ void PressureTestSensor::reset_filters() {
     ESP_LOGW(TAG, "PressureTestSensor No filter factory set, cannot reset filters.");
   }
 }
+#endif
 
 }  // namespace fswm100
 }  // namespace esphome

@@ -7,11 +7,20 @@ namespace fswm100 {
 
 FlowSensor::FlowSensor(FSWM100 *fswm100) { fswm100_ = fswm100; };
 
+#ifdef USE_SENSOR_FILTER
 void FlowSensor::setup(const std::function<std::vector<sensor::Filter *>()> &filters_factory, float min_volume,
                        float max_volume, float rate_time, float flow_rate_time_between_pulses_multiplier,
                        float fault_time_since_flow_ir_activity_multiplier, int inactivity_fault_counter_threshold) {
-  ESP_LOGCONFIG(TAG, "FlowSensor setup start.");
   this->filters_factory_ = filters_factory;
+  this->setup(min_volume, max_volume, rate_time, flow_rate_time_between_pulses_multiplier,
+              fault_time_since_flow_ir_activity_multiplier, inactivity_fault_counter_threshold);
+}
+#endif
+
+void FlowSensor::setup(float min_volume, float max_volume, float rate_time,
+                       float flow_rate_time_between_pulses_multiplier,
+                       float fault_time_since_flow_ir_activity_multiplier, int inactivity_fault_counter_threshold) {
+  ESP_LOGCONFIG(TAG, "FlowSensor setup start.");
   this->min_volume_ = min_volume;
   this->max_volume_ = max_volume;
   this->rate_time_ = rate_time;
@@ -85,7 +94,9 @@ float FlowSensor::calculate_active_flow() {
 
 void FlowSensor::publish(float flow, bool immediate) {
   if (immediate || this->state == 0 && flow > 0 || this->state > 0 && flow == 0) {
+#ifdef USE_SENSOR_FILTER
     this->reset_filters();
+#endif
   }
   this->publish_state(flow);
 }
@@ -182,6 +193,7 @@ void FlowSensor::check_diagnostics_flow_correlation() {
   }
 }
 
+#ifdef USE_SENSOR_FILTER
 void FlowSensor::reset_filters() {
   if (this->filters_factory_) {
     ESP_LOGD(TAG, "FlowSensor Resetting filters by creating new filter instances...");
@@ -193,6 +205,7 @@ void FlowSensor::reset_filters() {
     ESP_LOGW(TAG, "FlowSensor No filter factory set, cannot reset filters.");
   }
 }
+#endif
 
 }  // namespace fswm100
 }  // namespace esphome

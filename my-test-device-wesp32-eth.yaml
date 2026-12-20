@@ -163,7 +163,7 @@ fswm100:
       number: GPIO05
     blue:
       number: GPIO32
-    
+
 # required (shared) component by fsw100
 i2c:
   id: i2c_a

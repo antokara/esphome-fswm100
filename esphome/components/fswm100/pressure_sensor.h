@@ -35,8 +35,7 @@ class PressureSensor : public sensor::Sensor {
    */
   void setup(float effective_noise_floor, float min_voltage, float max_voltage, float min_pressure, float max_pressure,
              float flow_correlation_drop_perc, float flow_correlation_window_multiplier,
-             int flow_correlation_fault_counter_threshold, ads1115::ADS1115Multiplexer multiplexer,
-             ads1115::ADS1115Gain gain, ads1115::ADS1115Samplerate sample_rate, ads1115::ADS1115Resolution resolution);
+             int flow_correlation_fault_counter_threshold, uint16_t config_bits, uint8_t conversion_delay_ms);
 
   void dump_config();
 
@@ -75,22 +74,8 @@ class PressureSensor : public sensor::Sensor {
    */
   FSWM100 *fswm100_{nullptr};
 
-  /**
-   * @brief ADS1115 multiplexer
-   */
-  ads1115::ADS1115Multiplexer multiplexer_;
-  /**
-   * @brief ADS1115 gain
-   */
-  ads1115::ADS1115Gain gain_;
-  /**
-   * @brief ADS1115 sample rate
-   */
-  ads1115::ADS1115Samplerate sample_rate_;
-  /**
-   * @brief ADS1115 resolution
-   */
-  ads1115::ADS1115Resolution resolution_;
+  uint16_t config_bits_{0};
+  uint8_t conversion_delay_ms_{0};
 
   /**
    * @brief the minimum voltage that the

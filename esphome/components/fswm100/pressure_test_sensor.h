@@ -2,6 +2,10 @@
 
 #include "esphome/core/hal.h"
 #include "esphome/components/sensor/sensor.h"
+// @see https://esphome.io/blog/2026/04/15/esphome-2026-4/#breaking-changes-for-developers
+#ifdef USE_SENSOR_FILTER
+#include "esphome/components/sensor/filter.h"
+#endif
 #include "esphome/components/ads1115/ads1115.h"
 
 namespace esphome {
@@ -31,7 +35,10 @@ class PressureTestSensor : public sensor::Sensor {
    * @param filters_factory a function that returns a vector of sensor filters
    *                        that should be used for this sensor.
    */
+  void setup();
+#ifdef USE_SENSOR_FILTER
   void setup(const std::function<std::vector<sensor::Filter *>()> &filters_factory);
+#endif
 
   void dump_config();
 
@@ -51,7 +58,9 @@ class PressureTestSensor : public sensor::Sensor {
    *        This is useful when the pressure sensor test starts or stops and
    *        we do not want any previous test values to affect the new...
    */
+#ifdef USE_SENSOR_FILTER
   void reset_filters();
+#endif
 
  private:
   /**
@@ -78,7 +87,9 @@ class PressureTestSensor : public sensor::Sensor {
    * e.g. []() -> std::vector<esphome::sensor::Filter *> { return { new
    * esphome::sensor::SlidingWindowMovingAverageFilter(15, 5, 1), new esphome::sensor::OffsetFilter(10.0) }; }
    */
+#ifdef USE_SENSOR_FILTER
   std::function<std::vector<sensor::Filter *>()> filters_factory_;
+#endif
 };
 
 }  // namespace fswm100

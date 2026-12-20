@@ -10,8 +10,7 @@ PressureSensor::PressureSensor(FSWM100 *fswm100) { fswm100_ = fswm100; };
 void PressureSensor::setup(float effective_noise_floor, float min_voltage, float max_voltage, float min_pressure,
                            float max_pressure, float flow_correlation_drop_perc,
                            float flow_correlation_window_multiplier, int flow_correlation_fault_counter_threshold,
-                           ads1115::ADS1115Multiplexer multiplexer, ads1115::ADS1115Gain gain,
-                           ads1115::ADS1115Samplerate sample_rate, ads1115::ADS1115Resolution resolution) {
+                           uint16_t config_bits, uint8_t conversion_delay_ms) {
   ESP_LOGCONFIG(TAG, "PressureSensor setup start.");
   this->effective_noise_floor_ = effective_noise_floor;
   this->min_voltage_ = min_voltage;
@@ -24,10 +23,8 @@ void PressureSensor::setup(float effective_noise_floor, float min_voltage, float
   // calculate
   this->voltage_factor_ = (max_pressure - min_pressure) / (max_voltage - min_voltage);
   // ADS1115
-  this->multiplexer_ = multiplexer;
-  this->gain_ = gain;
-  this->sample_rate_ = sample_rate;
-  this->resolution_ = resolution;
+  this->config_bits_ = config_bits;
+  this->conversion_delay_ms_ = conversion_delay_ms;
   // initial state publish
   this->publish_state(0);
   ESP_LOGCONFIG(TAG, "PressureSensor setup complete.");
@@ -46,10 +43,7 @@ void PressureSensor::dump_config() {
   // calculated
   ESP_LOGCONFIG(TAG, "  voltage factor:", this->voltage_factor_);
   // ADS1115
-  ESP_LOGCONFIG(TAG, "  multiplexer:", this->multiplexer_);
-  ESP_LOGCONFIG(TAG, "  gain:", this->gain_);
-  ESP_LOGCONFIG(TAG, "  sample rate:", this->sample_rate_);
-  ESP_LOGCONFIG(TAG, "  resolution:", this->resolution_);
+  ESP_LOGCONFIG(TAG, "  ADS1115 config bits: 0x%04X", this->config_bits_);
 }
 
 bool PressureSensor::has_fault() { return this->has_fault_; }
@@ -139,8 +133,8 @@ void PressureSensor::loop() {
    *
    * @example 0-4.96 (V) for the IC L7805
    */
-  float new_sensor_state = abs(this->fswm100_->get_ads1115()->request_measurement(
-      this->multiplexer_, this->gain_, this->resolution_, this->sample_rate_));
+  float new_sensor_state =
+      abs(this->fswm100_->get_ads1115()->request_measurement(this->config_bits_, this->conversion_delay_ms_));
 
   // diagnostics: check for invalid reading
   if (!this->has_fault_ && std::isnan(new_sensor_state)) {
@@ -151,7 +145,7 @@ void PressureSensor::loop() {
   }
 
   ESP_LOGVV(TAG, "'%s': Read voltage from ADS1115 channel %d: %.4f V", this->get_name().c_str(),
-            static_cast<int>(this->multiplexer_), new_sensor_state);
+            (this->config_bits_ >> 12) & 0x7, new_sensor_state);
 
   // diagnostics: check if the voltage is within the expected range
   if (!this->has_fault_ && new_sensor_state < this->min_voltage_ || new_sensor_state > this->max_voltage_) {

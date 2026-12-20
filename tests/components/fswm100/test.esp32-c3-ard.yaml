@@ -1,1 +1,62 @@
-<<: !include common.yaml
+external_components:
+  - source:
+      type: local
+      path: ../../../esphome/components
+    components: [fswm100]
+    refresh: 0.5min
+
+fswm100:
+  ads1115_id: ads1115_a
+  flow:
+    name: Water Flow
+    unit_of_measurement: gal/min
+    accuracy_decimals: 2
+    min_volume: 0.1
+    rate_time: 60.0
+  flow_ir:
+    name: Flow IR
+    multiplexer: "A0_GND"
+    gain: 6.144
+    sample_rate: 860
+    resolution: 16_BITS
+  pulse:
+    name: Water Meter Pulse
+    rate_volume: 1
+    gpio_pin:
+      number: GPIO3
+      mode:
+        input: true
+  pressure:
+    name: Water Pressure
+    accuracy_decimals: 2
+    unit_of_measurement: psi
+    min_voltage: 0.78
+    max_voltage: 4.6
+    min_pressure: 0
+    max_pressure: 100
+    multiplexer: "A1_GND"
+    gain: 6.144
+    sample_rate: 860
+    resolution: 16_BITS
+  pressure_test:
+    name: Water Pressure Test
+    accuracy_decimals: 2
+  status_led:
+    red:
+      number: GPIO8
+    green:
+      number: GPIO9
+    blue:
+      number: GPIO10
+
+i2c:
+  id: i2c_a
+  sda: GPIO4
+  scl: GPIO5
+  scan: true
+
+ads1115:
+  id: ads1115_a
+  i2c_id: i2c_a
+  address: 0x48
+  continuous_mode: false

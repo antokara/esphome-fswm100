@@ -2,6 +2,9 @@
 
 #include "esphome/core/hal.h"
 #include "esphome/components/sensor/sensor.h"
+#ifdef USE_SENSOR_FILTER
+#include "esphome/components/sensor/filter.h"
+#endif
 
 namespace esphome {
 namespace fswm100 {
@@ -29,9 +32,13 @@ class FlowSensor : public sensor::Sensor {
   /**
    * setup the flow sensor
    */
+  void setup(float min_volume, float max_volume, float rate_time, float flow_rate_time_between_pulses_multiplier,
+             float fault_time_since_flow_ir_activity_multiplier, int inactivity_fault_counter_threshold);
+#ifdef USE_SENSOR_FILTER
   void setup(const std::function<std::vector<sensor::Filter *>()> &filters_factory, float min_volume, float max_volume,
              float rate_time, float flow_rate_time_between_pulses_multiplier,
              float fault_time_since_flow_ir_activity_multiplier, int inactivity_fault_counter_threshold);
+#endif
 
   /**
    * @brief get the state of the flow sensor
@@ -106,7 +113,9 @@ class FlowSensor : public sensor::Sensor {
    *        This is useful when the pressure sensor test starts or stops and
    *        we do not want any previous test values to affect the new...
    */
+#ifdef USE_SENSOR_FILTER
   void reset_filters();
+#endif
 
   /**
    * @brief if true, the sensor has a self detected fault.
@@ -138,7 +147,9 @@ class FlowSensor : public sensor::Sensor {
    * e.g. []() -> std::vector<esphome::sensor::Filter *> { return { new
    * esphome::sensor::SlidingWindowMovingAverageFilter(15, 5, 1), new esphome::sensor::OffsetFilter(10.0) }; }
    */
+#ifdef USE_SENSOR_FILTER
   std::function<std::vector<sensor::Filter *>()> filters_factory_;
+#endif
 
   /**
    * @brief the minimum flow volume the water meter can detect
