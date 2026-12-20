@@ -1,5 +1,5 @@
-import math
 from copy import deepcopy
+import math
 
 from esphome import automation, pins
 import esphome.codegen as cg
@@ -8,23 +8,23 @@ from esphome.components.ads1xxx import MUX_GAIN_SCHEMA, mux_gain_bits
 from esphome.components.ads1115.sensor import DATA_RATES, RESOLUTION, SAMPLERATE
 import esphome.config_validation as cv
 from esphome.const import (
+    CONF_ALPHA,
+    CONF_BASELINE,
     CONF_FILTERS,
     CONF_FLOW,
     CONF_ID,
-    CONF_BASELINE,
     CONF_MAX_VALUE,
     CONF_MIN_VALUE,
     CONF_MODE,
     CONF_NAME,
+    CONF_OPTIMISTIC,
+    CONF_PERIOD,
     CONF_PRESSURE,
     CONF_RESOLUTION,
     CONF_SAMPLE_RATE,
-    CONF_TYPE_ID,
-    CONF_ALPHA,
-    CONF_OPTIMISTIC,
-    CONF_PERIOD,
     CONF_SEND_EVERY,
     CONF_SEND_FIRST_AT,
+    CONF_TYPE_ID,
     DEVICE_CLASS_DURATION,
     DEVICE_CLASS_EMPTY,
     DEVICE_CLASS_MOVING,
@@ -606,6 +606,7 @@ async def to_code(config):
         cg.add(fswm100.set_pressure_problem_sensor(pressureProblemSensor))
         # setup the "PressureSensorProblemSensor" class instance, passing it the config
         cg.add(pressureProblemSensor.setup())
+
 
 async def build_filters(config, owner):
     namespaced_config = []
