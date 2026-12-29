@@ -274,171 +274,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector:Conn_01x02_Socket"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "J"
-				(at 0 2.54 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Conn_01x02_Socket"
-				(at 0 -5.08 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" "~"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "Generic connector, single row, 01x02, script generated"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_locked" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "connector"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "Conn_01x02_Socket_1_1"
-				(polyline
-					(pts
-						(xy -1.27 0) (xy -0.508 0)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 -2.54) (xy -0.508 -2.54)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start 0 -0.508)
-					(mid -0.5058 0)
-					(end 0 0.508)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start 0 -3.048)
-					(mid -0.5058 -2.54)
-					(end 0 -2.032)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "Pin_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Connector:DIN41612_02x10_AB"
 			(pin_names
 				(offset 1.016)
@@ -4475,6 +4310,142 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "power:VAC"
+			(power)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "#PWR"
+				(at 0 -2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Value" "VAC"
+				(at 0 6.35 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"VAC\""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "VAC_0_1"
+				(arc
+					(start -1.27 3.175)
+					(mid -0.635 3.8073)
+					(end 0 3.175)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 3.175)
+					(radius 1.905)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 1.27 3.175)
+					(mid 0.635 2.5427)
+					(end 0 3.175)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "VAC_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(text "Jumpers\nS1&S2=LOW"
 		(exclude_from_sim no)
@@ -4773,10 +4744,6 @@
 		(uuid "88ced716-2c8f-49d9-8c36-16516129dc7a")
 	)
 	(no_connect
-		(at 138.43 193.04)
-		(uuid "8e1c472c-92ce-46f3-88f0-ba77d2aa5559")
-	)
-	(no_connect
 		(at 157.48 88.9)
 		(uuid "8f04f329-9f2a-45d6-9a21-ca37e7fa5100")
 	)
@@ -4930,16 +4897,6 @@
 	)
 	(wire
 		(pts
-			(xy 31.75 191.77) (xy 35.56 191.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "12100e5a-3211-4a89-b574-b73fd6840fa4")
-	)
-	(wire
-		(pts
 			(xy 128.27 180.34) (xy 128.27 175.26)
 		)
 		(stroke
@@ -4957,16 +4914,6 @@
 			(type default)
 		)
 		(uuid "152d97f8-d26b-4783-beec-9eb148e798c5")
-	)
-	(wire
-		(pts
-			(xy 21.59 39.37) (xy 21.59 35.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1589fecc-29e5-4cee-99e4-1391ea386f1b")
 	)
 	(wire
 		(pts
@@ -5030,7 +4977,7 @@
 	)
 	(wire
 		(pts
-			(xy 73.66 160.02) (xy 73.66 190.5)
+			(xy 73.66 160.02) (xy 73.66 189.23)
 		)
 		(stroke
 			(width 0)
@@ -5117,16 +5064,6 @@
 			(type default)
 		)
 		(uuid "2dd255a1-d7de-4823-a8b3-974972c6f4d1")
-	)
-	(wire
-		(pts
-			(xy 35.56 194.31) (xy 31.75 194.31)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2f39769c-7b74-4e39-ae96-c8ce38038523")
 	)
 	(wire
 		(pts
@@ -5370,17 +5307,7 @@
 	)
 	(wire
 		(pts
-			(xy 35.56 191.77) (xy 35.56 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "55cbf01d-f565-4612-82d2-11821f45536b")
-	)
-	(wire
-		(pts
-			(xy 55.88 195.58) (xy 76.2 195.58)
+			(xy 55.88 194.31) (xy 76.2 194.31)
 		)
 		(stroke
 			(width 0)
@@ -5450,7 +5377,7 @@
 	)
 	(wire
 		(pts
-			(xy 68.58 190.5) (xy 73.66 190.5)
+			(xy 68.58 189.23) (xy 73.66 189.23)
 		)
 		(stroke
 			(width 0)
@@ -5740,16 +5667,6 @@
 	)
 	(wire
 		(pts
-			(xy 24.13 39.37) (xy 25.4 39.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8388f752-967e-4e41-a5e5-f65e2c4771d5")
-	)
-	(wire
-		(pts
 			(xy 193.04 160.02) (xy 256.54 160.02)
 		)
 		(stroke
@@ -5767,16 +5684,6 @@
 			(type default)
 		)
 		(uuid "8550e1f1-9a0a-4136-91d0-5a47f971e241")
-	)
-	(wire
-		(pts
-			(xy 24.13 35.56) (xy 24.13 39.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8598f39c-f827-48ce-92dc-875f37e2b7a6")
 	)
 	(wire
 		(pts
@@ -5900,7 +5807,7 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 190.5) (xy 60.96 190.5)
+			(xy 55.88 189.23) (xy 60.96 189.23)
 		)
 		(stroke
 			(width 0)
@@ -6057,6 +5964,16 @@
 			(type default)
 		)
 		(uuid "ad3c570a-f080-49ee-aeff-5a1758702314")
+	)
+	(wire
+		(pts
+			(xy 31.75 189.23) (xy 35.56 189.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b06ac72f-f2c6-4f5d-93e2-fbc54500a2c2")
 	)
 	(wire
 		(pts
@@ -6250,7 +6167,17 @@
 	)
 	(wire
 		(pts
-			(xy 76.2 195.58) (xy 76.2 165.1)
+			(xy 31.75 194.31) (xy 35.56 194.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cc152d31-613c-4c0e-9528-c890dafbc4c4")
+	)
+	(wire
+		(pts
+			(xy 76.2 194.31) (xy 76.2 165.1)
 		)
 		(stroke
 			(width 0)
@@ -6380,16 +6307,6 @@
 	)
 	(wire
 		(pts
-			(xy 20.32 39.37) (xy 21.59 39.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e0e60d20-d3ee-47be-b865-5bdd3a1d870b")
-	)
-	(wire
-		(pts
 			(xy 238.76 46.99) (xy 262.89 46.99)
 		)
 		(stroke
@@ -6467,16 +6384,6 @@
 			(type default)
 		)
 		(uuid "edacb2d4-eb5d-443f-833a-9a4e53338770")
-	)
-	(wire
-		(pts
-			(xy 35.56 195.58) (xy 35.56 194.31)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "edde8eb5-0aa2-4eb7-a0d8-d9b9635af482")
 	)
 	(wire
 		(pts
@@ -6577,46 +6484,6 @@
 			(type default)
 		)
 		(uuid "fd6c1c3d-b634-4f01-b377-7dc7b274bd3c")
-	)
-	(label "12V"
-		(at 71.12 130.81 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "2e9c6c02-f90a-496d-a92b-ad762dbd37f5")
-	)
-	(label "12V"
-		(at 73.66 62.23 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3dea169d-9fab-4f09-902c-788ba7d4676c")
-	)
-	(label "0.4-2V (0-100PSI)"
-		(at 127 62.23 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "473c5b6f-8629-4b37-8ff3-407f07c44b98")
-	)
-	(label "15V"
-		(at 26.67 60.96 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "9cb7d947-3305-4639-8879-a27d12b10183")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -6902,7 +6769,7 @@
 	)
 	(symbol
 		(lib_id "Converter_ACDC:TMLM04103")
-		(at 45.72 193.04 0)
+		(at 45.72 191.77 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6911,7 +6778,7 @@
 		(fields_autoplaced yes)
 		(uuid "361422c0-4db2-4832-84ca-bd3c0aaa3494")
 		(property "Reference" "PS2"
-			(at 44.4499 186.69 90)
+			(at 44.4499 185.42 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6920,7 +6787,7 @@
 			)
 		)
 		(property "Value" "AC/DC ADAPTER 24V 2.5A"
-			(at 46.9899 186.69 90)
+			(at 46.9899 185.42 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6929,7 +6796,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 45.72 201.93 0)
+			(at 45.72 200.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6938,7 +6805,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.meanwellusa.com/upload/pdf/GSM60B/GSM60B-spec.pdf"
-			(at 45.72 193.04 0)
+			(at 45.72 191.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6947,7 +6814,7 @@
 			)
 		)
 		(property "Description" "AC/DC DESKTOP ADAPTER 24V 60W (GSM60B24-P1J)"
-			(at 45.72 193.04 0)
+			(at 45.72 191.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6956,7 +6823,7 @@
 			)
 		)
 		(property "Part #" "GSM18U15-P1J"
-			(at 45.72 193.04 0)
+			(at 45.72 191.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7126,78 +6993,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Conn_01x02_Socket")
-		(at 26.67 191.77 0)
-		(mirror y)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "48d7a3ee-7fc9-452b-a85d-79fd8a597825")
-		(property "Reference" "J5"
-			(at 25.4 191.7699 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "AC 110V 15A"
-			(at 25.4 194.3099 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 26.67 191.77 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 26.67 191.77 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x02, script generated"
-			(at 26.67 191.77 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "eef65ec0-ac74-4970-9c55-795b00be9d1a")
-		)
-		(pin "2"
-			(uuid "10e7ebff-e4bf-40a1-b652-301659fdebfd")
-		)
-		(instances
-			(project "wesp32-eth"
-				(path "/2367dc1e-c43a-4743-bc10-4dc02cee8d82"
-					(reference "J5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:Fuse")
-		(at 64.77 190.5 90)
+		(at 64.77 189.23 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7206,7 +7003,7 @@
 		(fields_autoplaced yes)
 		(uuid "4bdac136-582a-4bd2-8161-f45fadcdafa5")
 		(property "Reference" "F2"
-			(at 64.77 184.15 90)
+			(at 64.77 182.88 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7214,15 +7011,15 @@
 			)
 		)
 		(property "Value" "3A Slow Blow"
-			(at 64.77 186.69 90)
+			(at 64.77 185.42 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "https://www.littelfuse.com/assetdocs/fuse-239-datasheet?assetguid=3BAA8060-00D2-4CE6-8F59-8EE52BEA992A"
-			(at 64.77 192.278 90)
+		(property "Footprint" ""
+			(at 64.77 191.008 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7231,7 +7028,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.littelfuse.com/assetdocs/fuse-217-datasheet?assetguid=AF55BE94-C42E-41B1-AD43-E070E09443FE"
-			(at 64.77 190.5 0)
+			(at 64.77 189.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7240,7 +7037,7 @@
 			)
 		)
 		(property "Description" "3 A 250 V Fuse Cartridge, Glass Requires Holder 5mm x 20mm (0239003.MXP)"
-			(at 64.77 190.5 0)
+			(at 64.77 189.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8082,6 +7879,72 @@
 		)
 	)
 	(symbol
+		(lib_id "power:VAC")
+		(at 25.4 39.37 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "7b88f21e-58cb-424c-9797-4e5cbc882171")
+		(property "Reference" "#PWR02"
+			(at 25.4 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "AC_L"
+			(at 25.4 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 25.4 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 25.4 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VAC\""
+			(at 25.4 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "9afdaa01-a17d-43e4-8cc2-28977e47cf88")
+		)
+		(instances
+			(project ""
+				(path "/2367dc1e-c43a-4743-bc10-4dc02cee8d82"
+					(reference "#PWR02")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R_US")
 		(at 106.68 90.17 0)
 		(unit 1)
@@ -8091,7 +7954,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "826bbc49-3102-4e57-a7ff-f574f15aed55")
-		(property "Reference" "R1_shunt"
+		(property "Reference" "R1"
 			(at 109.22 88.8999 0)
 			(effects
 				(font
@@ -8100,7 +7963,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100Ω - 0.1%"
+		(property "Value" "100Ω - 0.1% (shunt)"
 			(at 109.22 91.4399 0)
 			(effects
 				(font
@@ -8145,7 +8008,7 @@
 		(instances
 			(project ""
 				(path "/2367dc1e-c43a-4743-bc10-4dc02cee8d82"
-					(reference "R1_shunt")
+					(reference "R1")
 					(unit 1)
 				)
 			)
@@ -8216,76 +8079,6 @@
 			(project ""
 				(path "/2367dc1e-c43a-4743-bc10-4dc02cee8d82"
 					(reference "C1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:Conn_01x02_Socket")
-		(at 24.13 30.48 270)
-		(mirror x)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "8cd53324-d42b-4d08-a2b2-de9457f6f5b0")
-		(property "Reference" "J4"
-			(at 24.1301 29.21 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "AC 110V 15A"
-			(at 21.5901 29.21 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 24.13 30.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 24.13 30.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x02, script generated"
-			(at 24.13 30.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "31aef267-ae5f-4e5b-ad95-5f28d05ce381")
-		)
-		(pin "2"
-			(uuid "d1eb4f0f-4d70-4d16-b0a3-c6231bd09afa")
-		)
-		(instances
-			(project ""
-				(path "/2367dc1e-c43a-4743-bc10-4dc02cee8d82"
-					(reference "J4")
 					(unit 1)
 				)
 			)
@@ -8497,6 +8290,137 @@
 		)
 	)
 	(symbol
+		(lib_id "power:VAC")
+		(at 31.75 194.31 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a8f1a55e-87a5-4f90-9582-32ab2c1c6cf9")
+		(property "Reference" "#PWR05"
+			(at 31.75 191.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "AC_N"
+			(at 31.75 201.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 31.75 194.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 31.75 194.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VAC\""
+			(at 31.75 194.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2be92d1f-0816-4a57-b09c-556f3ae3aeb3")
+		)
+		(instances
+			(project "wesp32-eth"
+				(path "/2367dc1e-c43a-4743-bc10-4dc02cee8d82"
+					(reference "#PWR05")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VAC")
+		(at 20.32 39.37 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a99411eb-d38b-4e01-ae96-fa5c41e322c1")
+		(property "Reference" "#PWR03"
+			(at 20.32 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "AC_N"
+			(at 20.32 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 20.32 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 20.32 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VAC\""
+			(at 20.32 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0f8f1b73-edb1-4608-96f9-ce70145fc2b4")
+		)
+		(instances
+			(project ""
+				(path "/2367dc1e-c43a-4743-bc10-4dc02cee8d82"
+					(reference "#PWR03")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Analog_ADC:ADS1115IDGS")
 		(at 162.56 99.06 270)
 		(unit 1)
@@ -8673,6 +8597,72 @@
 		)
 	)
 	(symbol
+		(lib_id "power:VAC")
+		(at 31.75 189.23 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d03d9618-9f98-4cf1-9758-254931963bc5")
+		(property "Reference" "#PWR04"
+			(at 31.75 191.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "AC_L"
+			(at 31.75 181.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 31.75 189.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 31.75 189.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VAC\""
+			(at 31.75 189.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "513e4f42-44c6-4860-ae03-e07c168260d3")
+		)
+		(instances
+			(project "wesp32-eth"
+				(path "/2367dc1e-c43a-4743-bc10-4dc02cee8d82"
+					(reference "#PWR04")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Regulator_Linear:L7805")
 		(at 62.23 133.35 0)
 		(unit 1)
@@ -8830,7 +8820,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d9ff0c58-456e-44e3-b0ef-10e04d99e433")
-		(property "Reference" "R1"
+		(property "Reference" "R9"
 			(at 200.66 143.5099 0)
 			(effects
 				(font
@@ -8884,7 +8874,7 @@
 		(instances
 			(project "wesp32-eth"
 				(path "/2367dc1e-c43a-4743-bc10-4dc02cee8d82"
-					(reference "R1")
+					(reference "R9")
 					(unit 1)
 				)
 			)
