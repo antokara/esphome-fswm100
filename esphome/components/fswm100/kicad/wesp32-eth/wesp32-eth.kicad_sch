@@ -4338,6 +4338,143 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "power:Earth"
+			(power)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "#PWR"
+				(at 0 -6.35 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Value" "Earth"
+				(at 0 -3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"Earth\""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "global ground gnd"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "Earth_0_1"
+				(polyline
+					(pts
+						(xy -0.635 -1.905) (xy 0.635 -1.905)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.127 -2.54) (xy 0.127 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -1.27) (xy 0 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.27) (xy -1.27 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Earth_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(text "Jumpers\nS1&S2=LOW"
 		(exclude_from_sim no)
@@ -4488,6 +4625,12 @@
 		(uuid "7b6b011e-2cf3-45e4-aab7-cc85f754076d")
 	)
 	(junction
+		(at 76.2 165.1)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8a1218ad-adc5-4d95-ba7b-3ed5078ce8f1")
+	)
+	(junction
 		(at 52.07 74.93)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4606,10 +4749,6 @@
 		(uuid "1bc15ae5-f22a-412e-9a11-077b146b58eb")
 	)
 	(no_connect
-		(at 82.55 165.1)
-		(uuid "3cefa310-4744-420d-a4da-1dc55027b8bc")
-	)
-	(no_connect
 		(at 252.73 77.47)
 		(uuid "44ccf5e0-6644-424a-b602-09d6a97417b2")
 	)
@@ -4620,10 +4759,6 @@
 	(no_connect
 		(at 118.11 66.04)
 		(uuid "57fedecd-bac2-4f21-a790-00c63eb92687")
-	)
-	(no_connect
-		(at 82.55 157.48)
-		(uuid "640675ed-d6cb-42b0-a0d2-368df98a7aec")
 	)
 	(no_connect
 		(at 240.03 67.31)
@@ -4955,6 +5090,16 @@
 	)
 	(wire
 		(pts
+			(xy 76.2 165.1) (xy 82.55 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "27c60eeb-d18f-43cb-8aaa-98cc7fd36d0e")
+	)
+	(wire
+		(pts
 			(xy 238.76 123.19) (xy 238.76 77.47)
 		)
 		(stroke
@@ -5232,6 +5377,16 @@
 			(type default)
 		)
 		(uuid "55cbf01d-f565-4612-82d2-11821f45536b")
+	)
+	(wire
+		(pts
+			(xy 55.88 195.58) (xy 76.2 195.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "56c1ba32-814e-4f0b-9e28-df1a088d69fc")
 	)
 	(wire
 		(pts
@@ -5645,6 +5800,16 @@
 	)
 	(wire
 		(pts
+			(xy 76.2 157.48) (xy 82.55 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "880741f8-204f-4e9a-a105-504d275a62e0")
+	)
+	(wire
+		(pts
 			(xy 198.12 140.97) (xy 254 140.97)
 		)
 		(stroke
@@ -6015,6 +6180,26 @@
 	)
 	(wire
 		(pts
+			(xy 76.2 165.1) (xy 76.2 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c07ed0d4-75a6-4bca-908a-12be8f3e09bf")
+	)
+	(wire
+		(pts
+			(xy 128.27 196.85) (xy 128.27 195.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c0d594db-f968-4cd8-8274-d495fd42cc4e")
+	)
+	(wire
+		(pts
 			(xy 73.66 63.5) (xy 77.47 63.5)
 		)
 		(stroke
@@ -6022,16 +6207,6 @@
 			(type default)
 		)
 		(uuid "c1c38855-d6d7-4096-9aab-84baa061cfd0")
-	)
-	(wire
-		(pts
-			(xy 55.88 195.58) (xy 128.27 195.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c24da3f5-8192-47df-86c8-74246231b2b9")
 	)
 	(wire
 		(pts
@@ -6072,6 +6247,16 @@
 			(type default)
 		)
 		(uuid "cbd5d815-a0f9-4352-8ca4-550d83580001")
+	)
+	(wire
+		(pts
+			(xy 76.2 195.58) (xy 76.2 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cd951dcb-778a-4480-8bcc-ff889429c4c2")
 	)
 	(wire
 		(pts
@@ -7374,6 +7559,72 @@
 			(project ""
 				(path "/2367dc1e-c43a-4743-bc10-4dc02cee8d82"
 					(reference "J6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:Earth")
+		(at 128.27 196.85 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "61ed80db-ac51-43ec-9b18-f53da200938f")
+		(property "Reference" "#PWR01"
+			(at 128.27 203.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "Earth"
+			(at 128.27 201.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 128.27 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 128.27 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"Earth\""
+			(at 128.27 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "786df128-bb0e-4e99-8256-9d867a2f91fc")
+		)
+		(instances
+			(project ""
+				(path "/2367dc1e-c43a-4743-bc10-4dc02cee8d82"
+					(reference "#PWR01")
 					(unit 1)
 				)
 			)
